@@ -31,6 +31,54 @@ flutter:
 
 The plugin brings in the Cohortwire iOS SDK through Swift Package Manager; it does not support CocoaPods.
 
+## Configure
+
+Call `configure` once, early in `main()`:
+
+```dart
+import 'package:cohortwire/cohortwire.dart';
+import 'package:flutter/widgets.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Cohortwire.configure(apiKey: 'YOUR_API_KEY');
+  runApp(const MyApp());
+}
+```
+
+Don't also configure the SDK natively in your `AppDelegate`; call it from Dart only. Later calls to `configure`, for example after a hot restart, are ignored. `logLevel` sets the native console output (default `LogLevel.error`).
+
+## Customer user id
+
+Set your own id for the signed-in user, so events can be matched to your users. It is kept across launches; pass `null` to clear it when the user signs out.
+
+```dart
+Cohortwire.setCustomerUserId('user-1234');
+```
+
+If you know the id at launch, pass it to `configure(apiKey: …, customerUserId: …)` instead.
+
+## Events
+
+```dart
+Cohortwire.sendEvent(EventType.PURCHASE, parameters: {'product_id': 'pro_yearly', 'price': 49.99, 'currency': 'USD'});
+Cohortwire.sendEvent(EventType.CUSTOM, name: 'onboarding_skipped');
+```
+
+`EventType` lists the predefined events. For anything else use `EventType.CUSTOM` with a `name` of 1 to 128 characters from `A-Z`, `a-z`, `0-9`, `-` and `_`. `parameters` take strings, numbers, booleans, lists and maps with `String` keys; other values, such as a `DateTime`, are left out. Events are kept on the device until they are delivered, also across launches and while offline.
+
+`sendEvent` and `setCustomerUserId` return at once, and no call throws.
+
+## Other calls
+
+- `Cohortwire.getCohortwireId()`: the id of this install, a lowercase UUID. Works before `configure`.
+- `Cohortwire.isSdkDisabled()`: true when Cohortwire has switched the SDK off or rejected the API key.
+- `Cohortwire.nativeSdkVersion()` and `Cohortwire.pluginVersion`.
+
+## Android
+
+Android is not supported yet. The plugin builds on Android, and every call does nothing there: `getCohortwireId()` returns `null` and `isSdkDisabled()` returns `true`. You can call the plugin from shared code without a platform check.
+
 ## Support
 
 [support@tangotreelabs.com](mailto:support@tangotreelabs.com)
