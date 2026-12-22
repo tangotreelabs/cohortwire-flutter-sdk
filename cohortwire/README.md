@@ -6,7 +6,34 @@ The Flutter plugin for the [Cohortwire](https://cohortwire.com) SDK. On iOS it c
 
 - Flutter 3.44.8 or later, with Swift Package Manager turned on for your app
 - iOS 15 or later, Xcode 27 or later
+- Android minSdk 24 or later, if your app has an Android build
 - A Cohortwire API key for your app
+
+## Integrate with an AI coding agent
+
+[doc/integration-guide.md](doc/integration-guide.md) walks an AI coding agent, such as Claude Code or Cursor, through adding the plugin to your app: checks, setup, the customer user id, an event plan for you to approve, and a report at the end. Paste this prompt into the agent, in your app's folder:
+
+```text
+Add the Cohortwire Flutter plugin to this Flutter app.
+1. Add this dependency to pubspec.yaml, then run `flutter pub get`:
+     cohortwire:
+       git:
+         url: git@github.com:tangotreelabs/cohortwire-flutter-sdk.git
+         ref: v0.1.0
+         path: cohortwire
+   If `flutter pub get` fails, stop and show me the error.
+2. Find the `cohortwire` package's folder: its `rootUri` in `.dart_tool/package_config.json`.
+3. Read `doc/integration-guide.md` in that folder, and follow it step by step.
+   Stop where it says to stop, and ask me before you add any event.
+```
+
+To review an existing integration without changing it:
+
+```text
+Review this app's Cohortwire integration. Find the `cohortwire` package's folder (its `rootUri` in
+`.dart_tool/package_config.json`), read `doc/integration-guide.md` there, and check the app against
+it, including the "Before you finish" list. Change nothing; list each problem with its file and line.
+```
 
 ## Installation
 
