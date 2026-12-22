@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "ios-cohortwire-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/tangotreelabs/ios-cohortwire-sdk",
+      "state" : {
+        "revision" : "95b3e6dd4ffebc701cbb1a7c52e45ffa71342242",
+        "version" : "0.3.0"
+      }
+    }
+  ],
+  "version" : 2
+}
