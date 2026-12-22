@@ -4,8 +4,8 @@ The Flutter plugin for the [Cohortwire](https://cohortwire.com) SDK. On iOS it c
 
 ## Requirements
 
-- Flutter 3.44.8 or later, with Swift Package Manager turned on for your app
-- iOS 15 or later, Xcode 27 or later
+- Flutter 3.44.8 or later
+- iOS 15 or later, Xcode 27 or later, with Swift Package Manager or CocoaPods
 - Android minSdk 24 or later, if your app has an Android build
 - A Cohortwire API key for your app
 
@@ -19,7 +19,7 @@ Add the Cohortwire Flutter plugin to this Flutter app.
      cohortwire:
        git:
          url: git@github.com:tangotreelabs/cohortwire-flutter-sdk.git
-         ref: v0.1.0
+         ref: v0.2.0
          path: cohortwire
    If `flutter pub get` fails, stop and show me the error.
 2. Find the `cohortwire` package's folder: its `rootUri` in `.dart_tool/package_config.json`.
@@ -44,19 +44,11 @@ dependencies:
   cohortwire:
     git:
       url: git@github.com:tangotreelabs/cohortwire-flutter-sdk.git
-      ref: v0.1.0
+      ref: v0.2.0
       path: cohortwire
 ```
 
-Turn on Swift Package Manager for your app, also in `pubspec.yaml`:
-
-```yaml
-flutter:
-  config:
-    enable-swift-package-manager: true
-```
-
-The plugin brings in the Cohortwire iOS SDK through Swift Package Manager; it does not support CocoaPods.
+The plugin brings in the Cohortwire iOS SDK by itself, through Swift Package Manager or CocoaPods, whichever your app uses. You don't have to change that setting. With CocoaPods, set at least `platform :ios, '15.0'` in `ios/Podfile`.
 
 ## Configure
 

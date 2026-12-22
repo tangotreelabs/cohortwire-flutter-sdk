@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-22)
+
+- iOS: apps that use CocoaPods can use the plugin too. Swift Package Manager no longer has to be turned on.
+- Uses the Cohortwire iOS SDK 0.3.0, as before. For CocoaPods apps it is bundled with the plugin.
+
 ## 0.1.0 (2026-12-22)
 
 - `Cohortwire.configure`, `sendEvent` with predefined event types and `CUSTOM` events, `setCustomerUserId`, `getCohortwireId`, `isSdkDisabled`, `nativeSdkVersion`, `pluginVersion`

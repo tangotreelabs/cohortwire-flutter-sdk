@@ -1,5 +1,5 @@
 #!/bin/bash
-# The checks to run before every push, on a Mac with Flutter, Xcode, an iPhone simulator and the Android SDK.
+# The checks to run before every push, on a Mac with Flutter, Xcode, CocoaPods, an iPhone simulator and the Android SDK.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,6 +23,9 @@ if git -C "$root" grep --untracked -nIE 'pk_(ios|android)_[A-Za-z0-9]{12,}|ADR-[
   echo "Remove the lines above: the repo is customer-facing." >&2
   exit 1
 fi
+
+step "The bundled iOS SDK is the pinned release"
+"$root/scripts/vendor-ios-sdk.sh" --check
 
 cd "$package"
 
@@ -67,6 +70,9 @@ flutter build ios --config-only --simulator --debug
 xcodebuild test -quiet \
   -workspace ios/Runner.xcworkspace -scheme Runner \
   -destination "id=$simulator" -only-testing:RunnerTests
+
+step "iOS: integration test in a CocoaPods app"
+"$root/scripts/check-cocoapods.sh" "$simulator"
 
 step "Android: debug build"
 flutter build apk --debug

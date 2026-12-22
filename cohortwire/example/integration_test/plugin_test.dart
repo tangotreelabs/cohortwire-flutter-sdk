@@ -2,7 +2,8 @@ import 'package:cohortwire/cohortwire.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
-// The iOS SDK version pinned in ios/cohortwire/Package.swift; update both together.
+// The iOS SDK version pinned in ios/cohortwire/Package.swift and bundled in ios/Frameworks; update
+// them together.
 const pinnedIosSdkVersion = '0.3.0';
 
 // No test calls configure, so nothing is sent to Cohortwire.

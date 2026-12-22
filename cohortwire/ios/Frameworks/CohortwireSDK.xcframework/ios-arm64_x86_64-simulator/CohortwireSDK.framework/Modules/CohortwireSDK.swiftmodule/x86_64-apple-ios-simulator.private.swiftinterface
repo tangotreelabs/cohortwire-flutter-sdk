@@ -1,0 +1,72 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+// swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature DebugDescriptionMacro -module-name CohortwireSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
+import CryptoKit
+import Foundation
+import Security
+import StoreKit
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os
+@_hasMissingDesignatedInitializers final public class Cohortwire : @unchecked Swift::Sendable {
+  public static let shared: CohortwireSDK::Cohortwire
+  public static let sdkVersion: Swift::String
+  final public func configure(apiKey: Swift::String, logLevel: CohortwireSDK::LogLevel = .error, customerUserId: Swift::String? = nil)
+  @_spi(CohortwireInternal) final public func configure(apiKey: Swift::String, logLevel: CohortwireSDK::LogLevel = .error, customerUserId: Swift::String? = nil, wrapperVersion: Swift::String?)
+  final public func getCohortwireId() -> Swift::String?
+  final public func sendEvent(_ type: CohortwireSDK::EventType, name: Swift::String? = nil, parameters: [Swift::String : Any]? = nil)
+  final public func setCustomerUserId(_ customerUserId: Swift::String?)
+  final public func isSdkDisabled() -> Swift::Bool
+  @objc deinit
+}
+public enum EventType : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case LOGIN
+  case SIGN_UP
+  case REGISTER
+  case PURCHASE
+  case ADD_TO_CART
+  case ADD_TO_WISHLIST
+  case INITIATE_CHECKOUT
+  case START_TRIAL
+  case SUBSCRIBE
+  case LEVEL_START
+  case LEVEL_COMPLETE
+  case TUTORIAL_COMPLETE
+  case SEARCH
+  case VIEW_ITEM
+  case VIEW_CONTENT
+  case SHARE
+  case CUSTOM
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [CohortwireSDK::EventType]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [CohortwireSDK::EventType] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum LogLevel : Swift::Sendable, Swift::Equatable, Swift::CaseIterable {
+  case off
+  case error
+  case info
+  case debug
+  public static func == (a: CohortwireSDK::LogLevel, b: CohortwireSDK::LogLevel) -> Swift::Bool
+  public typealias AllCases = [CohortwireSDK::LogLevel]
+  nonisolated public static var allCases: [CohortwireSDK::LogLevel] {
+    get
+  }
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+extension CohortwireSDK::EventType : Swift::Equatable {}
+extension CohortwireSDK::EventType : Swift::Hashable {}
+extension CohortwireSDK::EventType : Swift::RawRepresentable {}
+extension CohortwireSDK::LogLevel : Swift::Hashable {}

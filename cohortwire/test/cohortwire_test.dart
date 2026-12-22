@@ -82,6 +82,16 @@ void main() {
     expect(Cohortwire.pluginVersion, version);
   });
 
+  test('the podspec matches the pubspec version and the iOS minimum', () {
+    final podspec = File('ios/cohortwire.podspec').readAsStringSync();
+    final package = File('ios/cohortwire/Package.swift').readAsStringSync();
+    final minimum = RegExp(
+      r'\.iOS\("([\d.]+)"\)',
+    ).firstMatch(package)!.group(1);
+    expect(podspec, contains("s.version = '${Cohortwire.pluginVersion}'"));
+    expect(podspec, contains("s.platform = :ios, '$minimum'"));
+  });
+
   test('EventType names match the iOS SDK', () {
     expect(EventType.values.map((type) => type.name), [
       'LOGIN',
