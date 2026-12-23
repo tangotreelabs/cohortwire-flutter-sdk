@@ -58,19 +58,9 @@ void main() {
 
   test('the docs pin this release', () {
     docs.forEach((path, text) {
-      expect(matches(r'ref: ([^\s`;]+)', text), {
-        'v${Cohortwire.pluginVersion}',
+      expect(matches(r'cohortwire: ([^\s`;]+)', text), {
+        '^${Cohortwire.pluginVersion}',
       }, reason: path);
-    });
-  });
-
-  // An SSH URL needs a GitHub key even for a public repository, which CI machines often lack.
-  test('the docs install over HTTPS', () {
-    docs.forEach((path, text) {
-      expect(matches(r'url: (\S+)', text), {
-        'https://github.com/tangotreelabs/cohortwire-flutter-sdk.git',
-      }, reason: path);
-      expect(text, isNot(contains('git@')), reason: path);
     });
   });
 

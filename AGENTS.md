@@ -21,6 +21,7 @@ This repository is the Cohortwire Flutter plugin. The Dart package lives in `coh
 - `pluginVersion` in `cohortwire/lib/src/version.dart` equals `version` in `cohortwire/pubspec.yaml` and in `cohortwire/ios/cohortwire.podspec`; a test checks it.
 - The plugin sends `flutter-<pluginVersion>` as its wrapper version.
 - Releases are tags `vX.Y.Z` on `main`. Each release's `CHANGELOG.md` entry names the pinned iOS SDK version. Moving to another iOS SDK version is a plugin release: change the pin in `Package.swift`, run `scripts/vendor-ios-sdk.sh`, and update `pinnedIosSdkVersion` in `cohortwire/example/integration_test/plugin_test.dart`.
+- After the tag is pushed, a maintainer publishes it to pub.dev from a clean checkout of the tag: `dart pub publish` in `cohortwire/`. A published version can't be replaced; fix it with a new version.
 - Lowest supported Flutter version: 3.44.8 (`environment.flutter`).
 
 ## Identifiers
@@ -39,6 +40,6 @@ Everything in this repository is written for customers, from the first commit: c
 
 ## Checks
 
-Run `scripts/ci.sh` before every push. The repository has no CI workflow; do not add one. The script checks: license match, no API keys, `dart format`, `flutter analyze`, `flutter test`, the Pigeon output check, the iOS simulator build, Swift unit tests (`RunnerTests`), the iOS integration test, the bundled iOS SDK against its release, the integration test in a new CocoaPods app (`scripts/check-cocoapods.sh`) and the Android debug build. It needs a Mac with Flutter 3.44.8, Xcode 27, CocoaPods, an iPhone simulator and the Android SDK.
+Run `scripts/ci.sh` before every push. The repository has no CI workflow; do not add one. The script checks: license match, no API keys, `dart format`, `flutter analyze`, `flutter test`, the Pigeon output check, a pub.dev publish dry run, the iOS simulator build, Swift unit tests (`RunnerTests`), the iOS integration test, the bundled iOS SDK against its release, the integration test in a new CocoaPods app (`scripts/check-cocoapods.sh`) and the Android debug build. It needs a Mac with Flutter 3.44.8, Xcode 27, CocoaPods, an iPhone simulator and the Android SDK.
 
 `LICENSE` at the root and `cohortwire/LICENSE` must stay identical.

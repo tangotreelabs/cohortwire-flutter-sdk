@@ -16,11 +16,7 @@ The Flutter plugin for the [Cohortwire](https://cohortwire.com) SDK. On iOS it c
 ```text
 Add the Cohortwire Flutter plugin to this Flutter app.
 1. Add this dependency to pubspec.yaml, then run `flutter pub get`:
-     cohortwire:
-       git:
-         url: https://github.com/tangotreelabs/cohortwire-flutter-sdk.git
-         ref: v0.2.1
-         path: cohortwire
+     cohortwire: ^0.2.2
    If `flutter pub get` fails, stop and show me the error.
 2. Find the `cohortwire` package's folder: its `rootUri` in `.dart_tool/package_config.json`.
 3. Read `doc/integration-guide.md` in that folder, and follow it step by step.
@@ -41,11 +37,7 @@ Add the plugin to your app's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  cohortwire:
-    git:
-      url: https://github.com/tangotreelabs/cohortwire-flutter-sdk.git
-      ref: v0.2.1
-      path: cohortwire
+  cohortwire: ^0.2.2
 ```
 
 The plugin brings in the Cohortwire iOS SDK by itself, through Swift Package Manager or CocoaPods, whichever your app uses. You don't have to change that setting. With CocoaPods, set at least `platform :ios, '15.0'` in `ios/Podfile`.

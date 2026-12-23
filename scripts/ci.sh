@@ -36,6 +36,10 @@ git -C "$root" diff --exit-code -- cohortwire/lib/src/messages.g.dart \
   cohortwire/ios/cohortwire/Sources/cohortwire/Messages.g.swift \
   cohortwire/android/src/main/kotlin/com/cohortwire/flutter/Messages.g.kt
 
+step "The package can be published"
+# Warnings don't fail this: uncommitted changes, normal before a commit, are one.
+dart pub publish --dry-run --ignore-warnings
+
 cd "$example"
 
 step "iOS: simulator build"

@@ -1,8 +1,8 @@
 name: cohortwire
 description: "Cohortwire SDK for Flutter apps: send app events to Cohortwire from Dart."
-version: 0.2.1
+version: 0.2.2
 homepage: https://cohortwire.com
-publish_to: none
+repository: https://github.com/tangotreelabs/cohortwire-flutter-sdk
 
 environment:
   sdk: ^3.12.0
@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Imported by the Pigeon output.
+  meta: ^1.18.0
 
 dev_dependencies:
   flutter_test:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-23)
+
+- Available on pub.dev: install with `cohortwire: ^0.2.2`. Apps that use the git dependency keep working, and can switch to this.
+- No changes to the API or its behaviour.
+- Uses the Cohortwire iOS SDK 0.3.0, as before.
+
 ## 0.2.1 (2026-12-23)
 
 - Install over HTTPS: no GitHub account or SSH key is needed, also on CI machines. Apps that use the `git@github.com:` URL should change it to the one in the README.
