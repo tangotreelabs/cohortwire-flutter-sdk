@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-23)
+
+- Install over HTTPS: no GitHub account or SSH key is needed, also on CI machines. Apps that use the `git@github.com:` URL should change it to the one in the README.
+- Fixed: `sendEvent` threw when a parameter map contained itself, and calls made before `WidgetsFlutterBinding.ensureInitialized()` threw. They are now logged in debug builds and have no other effect.
+- Uses the Cohortwire iOS SDK 0.3.0, as before.
+
 ## 0.2.0 (2026-12-22)
 
 - iOS: apps that use CocoaPods can use the plugin too. Swift Package Manager no longer has to be turned on.

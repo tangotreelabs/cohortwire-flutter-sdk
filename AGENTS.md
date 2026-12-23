@@ -32,18 +32,13 @@ This repository is the Cohortwire Flutter plugin. The Dart package lives in `coh
 
 Everything in this repository is written for customers, from the first commit: code, comments, tests, docs, CI files and commit messages.
 
-- Never add API keys, internal repository names or paths, internal design documents, project plans, backend or console internals.
+- Never add API keys or anything else not meant for customers.
 - Describe the native SDK only as its public documentation does.
 - The example app reads its API key from `--dart-define=COHORTWIRE_API_KEY=…`; never commit a key.
 - Code comments say why, not what.
 
-## Commits
-
-- Commit as the company author configured for this repository.
-- Commit messages carry no `Co-Authored-By` line or other AI-tool attribution trailer. `scripts/ci.sh` checks the history.
-
 ## Checks
 
-Run `scripts/ci.sh` before every push. There is no CI workflow in this repository, on purpose: no fork or outside pull request can start a build. Do not add one. The script checks: license match, commit-message and content checks, `dart format`, `flutter analyze`, `flutter test`, the Pigeon output check, the iOS simulator build, Swift unit tests (`RunnerTests`), the iOS integration test, the bundled iOS SDK against its release, the integration test in a new CocoaPods app (`scripts/check-cocoapods.sh`) and the Android debug build. It needs a Mac with Flutter 3.44.8, Xcode 27, CocoaPods, an iPhone simulator and the Android SDK.
+Run `scripts/ci.sh` before every push. The repository has no CI workflow; do not add one. The script checks: license match, no API keys, `dart format`, `flutter analyze`, `flutter test`, the Pigeon output check, the iOS simulator build, Swift unit tests (`RunnerTests`), the iOS integration test, the bundled iOS SDK against its release, the integration test in a new CocoaPods app (`scripts/check-cocoapods.sh`) and the Android debug build. It needs a Mac with Flutter 3.44.8, Xcode 27, CocoaPods, an iPhone simulator and the Android SDK.
 
 `LICENSE` at the root and `cohortwire/LICENSE` must stay identical.

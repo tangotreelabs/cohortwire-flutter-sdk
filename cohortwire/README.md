@@ -18,8 +18,8 @@ Add the Cohortwire Flutter plugin to this Flutter app.
 1. Add this dependency to pubspec.yaml, then run `flutter pub get`:
      cohortwire:
        git:
-         url: git@github.com:tangotreelabs/cohortwire-flutter-sdk.git
-         ref: v0.2.0
+         url: https://github.com/tangotreelabs/cohortwire-flutter-sdk.git
+         ref: v0.2.1
          path: cohortwire
    If `flutter pub get` fails, stop and show me the error.
 2. Find the `cohortwire` package's folder: its `rootUri` in `.dart_tool/package_config.json`.
@@ -43,8 +43,8 @@ Add the plugin to your app's `pubspec.yaml`:
 dependencies:
   cohortwire:
     git:
-      url: git@github.com:tangotreelabs/cohortwire-flutter-sdk.git
-      ref: v0.2.0
+      url: https://github.com/tangotreelabs/cohortwire-flutter-sdk.git
+      ref: v0.2.1
       path: cohortwire
 ```
 

@@ -58,8 +58,8 @@ Ask these together, in one message:
    dependencies:
      cohortwire:
        git:
-         url: git@github.com:tangotreelabs/cohortwire-flutter-sdk.git
-         ref: v0.2.0
+         url: https://github.com/tangotreelabs/cohortwire-flutter-sdk.git
+         ref: v0.2.1
          path: cohortwire
    ```
 
@@ -69,7 +69,7 @@ Ask these together, in one message:
 
 3. If the person agreed to raise the iOS deployment target in step 1, set `IPHONEOS_DEPLOYMENT_TARGET = 15.0` for every build configuration of the Runner target in `project.pbxproj`, and `platform :ios, '15.0'` in the `Podfile` if there is one. Raise Android `minSdk` to 24 only if the person agreed.
 
-4. Run `flutter pub get`. If it fails while fetching the git dependency, the machine has no access to the repository. **Stop** and show the person the error.
+4. Run `flutter pub get`. The repository is public, so no GitHub account, SSH key or token is needed. If fetching the git dependency fails, check the `url` and `ref` above and that the machine can reach github.com. If it still fails, **stop** and show the person the error.
 
 5. Run `flutter build ios --simulator --no-codesign`. Keep the changes Flutter makes in `ios/` during this build: with CocoaPods, `cohortwire` is added to `ios/Podfile.lock`; with Swift Package Manager, the first build may add a Swift package to `ios/Runner.xcodeproj`. If Flutter says it could not change the Xcode project, **stop** and show the person its message.
 
@@ -192,7 +192,7 @@ Finish with a report that has:
 
 | Problem | What to do |
 |---|---|
-| `flutter pub get` can't fetch `cohortwire-flutter-sdk` | The machine needs read access to the repository over SSH. Ask the person. |
+| `flutter pub get` can't fetch `cohortwire-flutter-sdk` | Use the `https://` URL and the `ref` from step 3; no GitHub account is needed. If it still fails, the machine can't reach github.com. Ask the person. |
 | `flutter pub get` says the Flutter SDK version is too old | Flutter 3.44.8 or later is needed. Ask the person to upgrade. |
 | iOS build: the package requires a minimum platform version of 15.0 | Raise the iOS deployment target to 15.0 (step 3), with the person's agreement. |
 | `pod install`: `cohortwire` requires a higher minimum deployment target | Set `platform :ios, '15.0'` in `ios/Podfile` (step 3), with the person's agreement. |
@@ -206,7 +206,7 @@ Finish with a report that has:
 ## Before you finish
 
 - [ ] Flutter 3.44.8 or later; iOS deployment target 15.0 or later; Android minSdk 24 or later if there is an `android/` folder
-- [ ] `cohortwire` git dependency at `ref: v0.2.0`; the app's Swift Package Manager or CocoaPods setup unchanged
+- [ ] `cohortwire` git dependency at `ref: v0.2.1`; the app's Swift Package Manager or CocoaPods setup unchanged
 - [ ] No native Cohortwire setup in `ios/`
 - [ ] `configure` once in each UI entry point, before `runApp`; never in background handlers
 - [ ] No key in Dart source or committed files, unless the person asked for it

@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name = 'cohortwire'
-  s.version = '0.2.0'
+  s.version = '0.2.1'
   s.summary = 'Cohortwire SDK for Flutter apps.'
   s.homepage = 'https://cohortwire.com'
   s.license = { :type => 'Commercial', :file => '../LICENSE' }

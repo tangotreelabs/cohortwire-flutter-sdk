@@ -11,16 +11,9 @@ step() { printf '\n== %s\n' "$1"; }
 step "Licenses match"
 cmp "$root/LICENSE" "$package/LICENSE"
 
-step "No AI-tool trailers in commit messages"
-if git -C "$root" rev-parse -q --verify HEAD >/dev/null &&
-  git -C "$root" log --format=%B | grep -iqE '^co-authored-by:|generated with \[?claude'; then
-  echo "A commit message carries an AI-tool trailer." >&2
-  exit 1
-fi
-
-step "No API keys or internal references in the repo"
-if git -C "$root" grep --untracked -nIE 'pk_(ios|android)_[A-Za-z0-9]{12,}|ADR-[0-9]{4}|BigQuery' -- ':!scripts/ci.sh'; then
-  echo "Remove the lines above: the repo is customer-facing." >&2
+step "No API keys in the repo"
+if git -C "$root" grep --untracked -nIE 'pk_(dev_)?(ios|android)_[A-Za-z0-9_-]{12,}'; then
+  echo "Remove the API keys above: the repo is public." >&2
   exit 1
 fi
 

@@ -64,6 +64,16 @@ void main() {
     });
   });
 
+  // An SSH URL needs a GitHub key even for a public repository, which CI machines often lack.
+  test('the docs install over HTTPS', () {
+    docs.forEach((path, text) {
+      expect(matches(r'url: (\S+)', text), {
+        'https://github.com/tangotreelabs/cohortwire-flutter-sdk.git',
+      }, reason: path);
+      expect(text, isNot(contains('git@')), reason: path);
+    });
+  });
+
   test('the guide states the minimums the package declares', () {
     final flutter = single(r'^  flutter: ">=([\d.]+)"', 'pubspec.yaml');
     final ios = single(r'\.iOS\("([\d.]+)"\)', 'ios/cohortwire/Package.swift');

@@ -49,8 +49,16 @@ abstract final class Cohortwire {
     String? name,
     Map<String, Object?>? parameters,
   }) {
-    final supported = parameters == null ? null : _supportedMap(parameters, '');
-    unawaited(_call(() => hostApi.sendEvent(type.name, name, supported), null));
+    unawaited(
+      _call(
+        () => hostApi.sendEvent(
+          type.name,
+          name,
+          parameters == null ? null : _supportedMap(parameters, ''),
+        ),
+        null,
+      ),
+    );
   }
 
   /// Sets the app's own id for the current user, kept across launches.
@@ -119,8 +127,9 @@ abstract final class Cohortwire {
     return (false, null);
   }
 
-  // Calls never throw into the app: a channel failure is logged in debug
-  // builds and the fallback value is returned.
+  // Calls never throw into the app: any failure is logged in debug builds and
+  // the fallback value is returned. That includes an Error, such as the stack
+  // overflow from a parameter map that contains itself.
   static Future<T> _call<T>(Future<T> Function() call, T fallback) async {
     try {
       return await call();
@@ -128,6 +137,8 @@ abstract final class Cohortwire {
       _debugLog(error.message ?? error.code);
     } on MissingPluginException catch (error) {
       _debugLog(error.message ?? 'missing plugin');
+    } catch (error) {
+      _debugLog('$error');
     }
     return fallback;
   }

@@ -1,6 +1,6 @@
 name: cohortwire
 description: "Cohortwire SDK for Flutter apps: send app events to Cohortwire from Dart."
-version: 0.2.0
+version: 0.2.1
 homepage: https://cohortwire.com
 publish_to: none
 

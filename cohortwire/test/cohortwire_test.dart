@@ -206,6 +206,22 @@ void main() {
       });
     });
 
+    test('a map that contains itself does not throw', () async {
+      final parameters = <String, Object?>{};
+      parameters['self'] = parameters;
+      Cohortwire.sendEvent(EventType.PURCHASE, parameters: parameters);
+      await settle();
+      expect(host.calls, isEmpty);
+    });
+
+    test('later changes to the parameters are not sent', () async {
+      final parameters = <String, Object?>{'a': 1};
+      Cohortwire.sendEvent(EventType.PURCHASE, parameters: parameters);
+      parameters['a'] = 2;
+      await settle();
+      expect(host.calls.single.$2[2], {'a': 1});
+    });
+
     test('sends typed data as a plain list', () async {
       Cohortwire.sendEvent(
         EventType.PURCHASE,
@@ -246,6 +262,7 @@ void main() {
   for (final error in [
     PlatformException(code: 'channel-error'),
     MissingPluginException(),
+    StateError('no binding'),
   ]) {
     test('channel failures never throw (${error.runtimeType})', () async {
       host.error = error;
