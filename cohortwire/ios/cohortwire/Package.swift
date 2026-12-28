@@ -13,7 +13,7 @@ let package = Package(
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
         // Exact pin: each plugin release names the iOS SDK version it was tested with.
-        .package(url: "https://github.com/tangotreelabs/ios-cohortwire-sdk", exact: "0.3.0"),
+        .package(url: "https://github.com/tangotreelabs/ios-cohortwire-sdk", exact: "0.3.1"),
     ],
     targets: [
         .target(

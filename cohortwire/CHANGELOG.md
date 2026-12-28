@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 (2026-12-28)
+
+- Uses the Cohortwire iOS SDK 0.3.1, which writes fewer and shorter log messages, mainly at `LogLevel.debug`.
+- The integration guide and the example app use `LogLevel.info` to check an integration.
+- No changes to the API or its behaviour.
+
 ## 0.2.2 (2026-12-23)
 
 - Available on pub.dev: install with `cohortwire: ^0.2.2`. Apps that use the git dependency keep working, and can switch to this.

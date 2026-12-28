@@ -56,7 +56,7 @@ Ask these together, in one message:
 
    ```yaml
    dependencies:
-     cohortwire: ^0.2.2
+     cohortwire: ^0.2.3
    ```
 
    Keep this version constraint. This guide describes that version. If the app already has a `cohortwire` git dependency, replace it with this one.
@@ -202,7 +202,7 @@ Finish with a report that has:
 ## Before you finish
 
 - [ ] Flutter 3.44.8 or later; iOS deployment target 15.0 or later; Android minSdk 24 or later if there is an `android/` folder
-- [ ] `cohortwire: ^0.2.2` in `pubspec.yaml`; the app's Swift Package Manager or CocoaPods setup unchanged
+- [ ] `cohortwire: ^0.2.3` in `pubspec.yaml`; the app's Swift Package Manager or CocoaPods setup unchanged
 - [ ] No native Cohortwire setup in `ios/`
 - [ ] `configure` once in each UI entry point, before `runApp`; never in background handlers
 - [ ] No key in Dart source or committed files, unless the person asked for it

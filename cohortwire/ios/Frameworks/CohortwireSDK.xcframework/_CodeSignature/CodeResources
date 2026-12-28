@@ -6,7 +6,7 @@
 	<dict>
 		<key>ios-arm64/CohortwireSDK.framework/CohortwireSDK</key>
 		<data>
-		hQE6h6UKVVASPvPRZmTIcZiJPUo=
+		n8LeINlBalM2GNDmYyZ4IMuhsag=
 		</data>
 		<key>ios-arm64/CohortwireSDK.framework/Headers/CohortwireSDK-Swift.h</key>
 		<data>
@@ -14,7 +14,7 @@
 		</data>
 		<key>ios-arm64/CohortwireSDK.framework/Info.plist</key>
 		<data>
-		FKrk1nS0pY78JH3PryJ4osf9Wiw=
+		BppGQvCyI8UjxdcRlam/jysX4AE=
 		</data>
 		<key>ios-arm64/CohortwireSDK.framework/Modules/CohortwireSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
@@ -38,7 +38,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/CohortwireSDK.framework/CohortwireSDK</key>
 		<data>
-		ScHRC6Q3gF0699hTNRA7hD5mA2g=
+		s1OXRzscZHihw8CIX+rxc8w8DMM=
 		</data>
 		<key>ios-arm64_x86_64-simulator/CohortwireSDK.framework/Headers/CohortwireSDK-Swift.h</key>
 		<data>
@@ -46,7 +46,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/CohortwireSDK.framework/Info.plist</key>
 		<data>
-		RK4YiufX7SLrpWw9IoWKYwCBmOM=
+		hnFrTwmdCHSGwzQC141jWOH5euk=
 		</data>
 		<key>ios-arm64_x86_64-simulator/CohortwireSDK.framework/Modules/CohortwireSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -87,7 +87,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			efwDGsNbLRIQBqeZ2L/IVFPqknHifFamuxkevJgp3/s=
+			PNZFQve20pU82m7vGMbn8hf4quNf7457X6ldV3aFq50=
 			</data>
 		</dict>
 		<key>ios-arm64/CohortwireSDK.framework/Headers/CohortwireSDK-Swift.h</key>
@@ -101,7 +101,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			efIkTw5OBWYfSJHjdqXmM2e5A135lDZc7UAMH88t5vs=
+			KD+zYBKA8bo27txe4h1/GqIhdfQw1HRkaaFVXlja8eg=
 			</data>
 		</dict>
 		<key>ios-arm64/CohortwireSDK.framework/Modules/CohortwireSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
@@ -143,7 +143,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			UciWlTTgAHuE47n5yEvMKAI8i0ZTxQyAPd+82RPkjgM=
+			DvDuWSTV68hxyl3pNrkezYNFu5HeOQtGx504ybYDeSU=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/CohortwireSDK.framework/Headers/CohortwireSDK-Swift.h</key>
@@ -157,7 +157,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			70qe3Oor0BAaLldR9t17MWB24CcDg6CGoHFgMkQdjyI=
+			gJE7gtBokSMz8cNbVGmYTXI6qslapLrKF3P+OLudNds=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/CohortwireSDK.framework/Modules/CohortwireSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
