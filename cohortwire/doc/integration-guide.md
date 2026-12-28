@@ -102,7 +102,7 @@ Rules:
 - If the signed-in user's id is already known in `main()` (for example read from local storage), pass it as `customerUserId:` to `configure`.
 - Don't call `configure` from background entry points (push-message handlers, background tasks) or other isolates. Call it only where the app's UI starts.
 - Later calls to `configure`, for example after a hot restart, are ignored. That is expected.
-- Leave `logLevel` at its default. Use `LogLevel.debug` only while you check your work, and remove it before you finish.
+- Leave `logLevel` at its default. Use `LogLevel.info` only while you check your work, and remove it before you finish.
 
 ## 5. Set the customer user id
 
@@ -168,7 +168,7 @@ Guidance for the plan:
    - `flutter test`, if the app has tests
    - `flutter build ios --simulator --no-codesign`
    - `flutter build apk --debug`, if the app has an `android/` folder (flavored apps need `--flavor <name>`)
-4. If you can run the app on an iOS simulator, run it with the dev key and `logLevel: LogLevel.debug`, sign in, and trigger a planned event. Check that `await Cohortwire.isSdkDisabled()` is `false` and that the console output shows no Cohortwire errors. Remove the debug log level afterwards.
+4. If you can run the app on an iOS simulator, run it with the dev key and `logLevel: LogLevel.info`, sign in, and trigger a planned event. Check that `await Cohortwire.isSdkDisabled()` is `false` and that the console output shows no Cohortwire errors. Remove the log level afterwards.
 5. The person checks the result in the Cohortwire console: on the Live events page, with "Show test data" on, the app's events appear within a minute of being sent. Events sent with a live key appear in the reports after the next hourly refresh.
 
 ## 8. Report to the person
@@ -195,7 +195,7 @@ Finish with a report that has:
 | iOS build: `IPHONEOS_DEPLOYMENT_TARGET` of a pod is outside the supported range | A pod asks for an iOS version that the installed Xcode no longer builds for. In the `Podfile`'s `post_install`, after `flutter_additional_ios_build_settings(target)`, set `IPHONEOS_DEPLOYMENT_TARGET` to the app's own target for each of `target.build_configurations`. |
 | iOS build: `No such module 'CohortwireSDK'` | Run `flutter clean`, then `flutter pub get`, and build again. |
 | Android build fails on `minSdk` | Raise `minSdk` to 24, with the person's agreement. |
-| No events on the Live events page | Check that the build passed the key, that `configure` runs before the event, and that "Show test data" is on for a dev key. Run with `LogLevel.debug` and read the console output. |
+| No events on the Live events page | Check that the build passed the key, that `configure` runs before the event, and that "Show test data" is on for a dev key. Run with `LogLevel.info` and read the console output. |
 | `isSdkDisabled()` is `true` on iOS | The key is wrong or was revoked, or Cohortwire has switched the SDK off for the app. Check the key with the person. |
 | Events from Android | None are sent; Android is not supported yet. |
 
@@ -209,6 +209,6 @@ Finish with a report that has:
 - [ ] Customer user id set on sign-in and session restore, cleared on sign-out
 - [ ] Only events from the approved plan, sent after the action succeeded
 - [ ] No personal data in event names or parameters
-- [ ] `LogLevel.debug` removed
+- [ ] `LogLevel.info` removed
 - [ ] Analyze, tests, iOS build and Android build pass
 - [ ] Report given to the person

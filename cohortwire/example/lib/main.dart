@@ -6,7 +6,7 @@ const apiKey = String.fromEnvironment('COHORTWIRE_API_KEY');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (apiKey.isNotEmpty) {
-    await Cohortwire.configure(apiKey: apiKey, logLevel: LogLevel.debug);
+    await Cohortwire.configure(apiKey: apiKey, logLevel: LogLevel.info);
   }
   runApp(const ExampleApp());
 }
